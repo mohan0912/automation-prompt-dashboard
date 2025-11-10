@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Automation Prompt Builder — Enterprise</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <main class="wrap" role="main">
+    <h1>Automation Prompt Builder (Copilot)</h1>
+    <p class="muted">Paste element definitions (one per line), or group them between <code>{</code> and <code>}</code>
+      to generate a composite method. Select framework first to get examples and correct placeholders.</p>
+
+    <label for="framework">Automation Framework</label>
+    <select id="framework" aria-label="Automation framework">
+      <option value="Playwright">Playwright</option>
+      <option value="Selenium">Selenium</option>
+      <option value="Cypress">Cypress</option>
+      <option value="Puppeteer">Puppeteer</option>
+      <option value="Robot Framework">Robot Framework</option>
+      <option value="Custom">Custom</option>
+    </select>
+
+    <div id="customPathWrap" style="display:none;margin-top:8px;">
+      <label for="customPaths">Custom dependency paths (one per line)</label>
+      <textarea id="customPaths" rows="3"
+        placeholder="e.g. com.mycompany:ui-helpers:1.2.3 or ./lib/custom-ui.jar"></textarea>
+      <small class="muted">Optional: server will include these import/require lines in the generated prompt.</small>
+    </div>
+
+    <hr />
+
+    <h3>Examples for selected framework</h3>
+    <!-- Inline examples are visible now -->
+    <div id="examples" class="examples" aria-live="polite">(choose a framework to see examples)</div>
+<!-- 
+    <hr /> -->
+
+    <h3>Elements (single paste field)</h3>
+    <div class="tooltip-container">
+      <label id="formatLabel">
+        Paste one element per line. Structured form (recommended):
+        <code>name;selectorType;selector;elementType;action;actionArgsJSON</code>.
+        For custom frameworks, paste raw locator object lines.
+        <button id="formatInfo" class="info-btn" aria-expanded="false" aria-controls="formatTooltip">?</button>
+      </label>
+
+      <div id="formatTooltip" role="tooltip" aria-hidden="true">
+        <div class="tooltip-title">Quick format guide</div>
+        <div class="tooltip-body" id="toolTipContent">
+          (choose a framework to see examples)
+        </div>
+      </div>
+    </div>
+
+    <pre id="formatHint" class="muted">Structured: name;selectorType;selector;elementType;action;actionArgsJSON
+Custom: automationObject obj = new automationobject(obj, type.button, By.id('btn1')); isDisplayed-click</pre>
+
+    <textarea id="elementsRaw" rows="10"
+      placeholder="Paste elements here, one per line or grouped with { ... }"></textarea>
+
+    <label for="instructions" style="margin-top:12px">Additional user instructions (optional)</label>
+    <textarea id="instructions" rows="2"
+      placeholder="e.g. prefer TypeScript, use company's naming convention"></textarea>
+
+    <div class="controls-row" style="margin-top:12px;">
+      <button id="previewBtn" class="secondary">Preview parse</button>
+      <button id="generate">Generate Prompt</button>
+      <button id="copyBtn" class="ghost">Copy Prompt</button>
+      <button id="saveBtn">Save to Server</button>
+    </div>
+
+    <hr />
+
+    <h3>Parse Preview</h3>
+    <div id="previewArea" class="preview-area" aria-live="polite">(Click "Preview parse" to see parsed lines)</div>
+
+    <hr />
+
+    <h3>Generated Prompt <span id="wsStatus" class="muted" style="font-weight:600;margin-left:12px">(WS:
+        connecting...)</span></h3>
+    <pre id="promptBox" aria-live="polite">(generated prompt appears here)</pre>
+
+    <hr />
+
+    <h3>Saved Prompts</h3>
+    <div id="savedList" class="muted">(loading...)</div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+/* public/styles.css — upgraded enterprise styling (examples area, tooltip, WS status, lists) */
+
+/* Base */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#0366d6;
+  --primary-600:#0356b6;
+  --panel-border:#e6eef6;
+  --panel-ghost:#fbfdff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --code-bg:#0f1724;
+  --code-ink:#dbeafe;
+  --danger:#b91c1c;
+}
+
+* { box-sizing: border-box; }
+body{
+  font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: #0b1220;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.wrap{
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(6,24,48,0.08);
+  border: 1px solid rgba(12,20,30,0.03);
+}
+
+h1{ margin:0 0 8px; font-size:20px; font-weight:700; }
+label{ display:block; margin:10px 0 6px; font-weight:600; color:#0b1220; }
+
+/* Inputs */
+textarea, input, select {
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e1e5ea;
+  border-radius:10px;
+  font-size:14px;
+  background: #fff;
+  color: #071427;
+  resize:vertical;
+  outline: none;
+}
+textarea:focus, input:focus, select:focus { box-shadow: 0 0 0 4px rgba(3,102,214,0.06); border-color: var(--primary-600); }
+
+/* Buttons */
+button{
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding:8px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+}
+button.secondary{ background:#6b7280; }
+button.ghost{ background:#eef3ff; color:var(--primary); border:1px solid rgba(3,102,214,0.08); }
+button:active{ transform: translateY(1px); }
+button:focus { outline: 3px solid rgba(3,102,214,0.18); }
+
+/* Pre/code */
+pre{
+  background: #071227;
+  color: #d6e6ff;
+  padding:12px;
+  border-radius:8px;
+  overflow:auto;
+  white-space:pre-wrap;
+  margin:0;
+  font-size:13px;
+  line-height:1.4;
+}
+
+/* Layout helpers */
+.controls-row{ display:flex; gap:10px; justify-content:flex-start; margin-top:12px; flex-wrap:wrap; }
+.muted{ color: var(--muted); font-size:13px; }
+.examples{
+  background: var(--panel-ghost);
+  border: 1px solid rgba(30,90,160,0.04);
+  padding:14px;
+  border-radius:10px;
+  margin-top:8px;
+  font-size:13px;
+  color:#0b1220;
+  line-height:1.4;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Prompt box */
+#promptBox{
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding:14px;
+  border-radius:10px;
+  min-height:140px;
+  white-space:pre-wrap;
+  overflow:auto;
+  font-family: var(--mono);
+  font-size:13px;
+}
+
+/* Element textarea uses monospace for easier reading */
+#elementsRaw{ font-family: var(--mono); font-size:13px; }
+
+/* Preview area & table */
+.preview-area{
+  background: #fff;
+  border:1px solid var(--panel-border);
+  padding:12px;
+  border-radius:10px;
+  min-height:100px;
+  box-shadow: 0 4px 12px rgba(6,16,32,0.02);
+}
+.preview-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  margin-top:6px;
+}
+.preview-table th, .preview-table td{
+  border:1px solid rgba(230,243,255,0.6);
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+}
+.preview-table th{ background:#f5f9ff; font-weight:700; color:#0b1220; }
+
+/* monospace helper */
+.mono{ font-family: var(--mono); font-size:13px; }
+
+/* Saved list */
+.saved-list, .saved-file { margin-top:8px; }
+.saved-file{
+  padding:8px 10px;
+  border-radius:8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(248,250,255,0.6));
+  border:1px solid rgba(8,20,40,0.03);
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:flex-start;
+  font-family: var(--mono);
+  cursor:default;
+}
+.saved-file:hover{ transform: translateY(-1px); box-shadow: 0 6px 18px rgba(8,18,40,0.04); }
+
+/* Error block */
+.error{ color: var(--danger); background:#fff1f2; padding:10px; border-radius:8px; }
+
+/* Info tooltip */
+.info-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  margin-left:8px;
+  border:none;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1;
+}
+.info-btn:focus { outline: 3px solid rgba(3,102,214,0.25); }
+
+.tooltip{ position:relative; display:inline-block; }
+
+/* popup panel */
+#formatTooltip{
+  display:none;
+  position:absolute;
+  z-index:1200;
+  min-width:320px;
+  max-width:520px;
+  left:0;
+  top:32px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius:10px;
+  padding:12px;
+  box-shadow: 0 10px 32px rgba(6,18,34,0.5);
+  font-size:13px;
+  line-height:1.4;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+#formatTooltip .tooltip-title{ font-weight:700; margin-bottom:8px; color:#dbeafe; }
+#formatTooltip .tooltip-body code{
+  background: rgba(255,255,255,0.04);
+  padding:3px 6px;
+  border-radius:6px;
+  font-family: var(--mono);
+}
+#formatTooltip ul{ margin:6px 0 0 16px; padding:0; color:#cfe8ff; }
+
+/* show/hide states - JS toggles `visible` class */
+#formatTooltip.visible { display:block; }
+
+/* Make tooltip responsive on small screens */
+@media (max-width:640px){
+  #formatTooltip{ left: 8px; right: 8px; top:40px; min-width:unset; max-width:calc(100% - 16px); }
+  .wrap{ margin:10px; padding:14px; }
+  .controls-row{ gap:6px; }
+}
+
+/* WS status small dot + text */
+#wsStatus{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-weight:600;
+  font-size:13px;
+}
+#wsStatus::before{
+  content: '';
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#f59e0b; /* amber = connecting */
+  box-shadow: 0 0 6px rgba(245,158,11,0.18);
+}
+#wsStatus[data-state="connected"]::before{ background:#10b981; box-shadow:0 0 8px rgba(16,185,129,0.18); } /* green */
+#wsStatus[data-state="error"]::before{ background:#ef4444; box-shadow:0 0 8px rgba(239,68,68,0.18); }
+
+/* Utility: visible examples area spacing */
+.examples pre{ background:transparent; color:#0b1220; padding:6px 0; border-radius:6px; overflow:auto; font-family: var(--mono); }
+.examples p.muted{ color:var(--muted); margin:6px 0 0; font-size:13px; }
+
+/* accessibility helpers */
+.mono, pre, code { word-break: break-word; }
+
+/* final small polish */
+.preview-table td.mono, .preview-table td .mono { font-family: var(--mono); font-size:12px; color:#07203a; }
+/* Tooltip container ensures correct positioning near icon */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+#formatTooltip {
+  position: absolute;
+  z-index: 1200;
+  min-width: 320px;
+  max-width: 520px;
+  left: calc(100% + 10px);  /* appear beside button */
+  top: 0;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 8px 30px rgba(6, 18, 34, 0.45);
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: none;
+}
+
+#formatTooltip.visible {
+  display: block;
+}
+
+/* Ensure tooltip never runs off screen on narrow viewports */
+@media (max-width: 640px) {
+  #formatTooltip {
+    left: 0;
+    right: 0;
+    top: 36px;
+    max-width: calc(100vw - 16px);
+  }
+}
+h3:has(+ #examples),
+#examples {
+  display: none !important;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "automation-prompt-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard to build Copilot/LLM prompts for generating element interaction methods across multiple automation frameworks (Selenium, Cypress, Playwright, Puppeteer, Robot Framework, Custom).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --watch server.js --watch public --exec \"node server.js\"",
+    "lint": "eslint . --ext .js",
+    "clean-prompts": "rimraf prompts/*.txt"
+  },
+  "author": "you",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "winston": "^3.9.0",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "eslint": "^8.50.0",
+    "rimraf": "^5.0.0"
+  }
+}
